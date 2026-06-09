@@ -31,6 +31,7 @@ import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
 import * as CarouselClient from 'src/components/carousel/CarouselClient';
 import * as Carousel from 'src/components/carousel/Carousel';
+import * as SecretGate from 'src/components/auth/SecretGate';
 
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCServerWrapper],
@@ -63,6 +64,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ColumnSplitter', { ...ColumnSplitter }],
   ['CarouselClient', { ...CarouselClient, componentType: 'client' }],
   ['Carousel', { ...Carousel }],
+  ['SecretGate', { ...SecretGate, componentType: 'client' }],
 ]);
 
 export default componentMap;

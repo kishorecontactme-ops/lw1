@@ -14,6 +14,7 @@ import * as HeroCarouselClient from 'src/components/hero-carousel/HeroCarouselCl
 import * as FeaturedInsightsCards from 'src/components/featured-insights-cards/FeaturedInsightsCards';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as CarouselClient from 'src/components/carousel/CarouselClient';
+import * as SecretGate from 'src/components/auth/SecretGate';
 
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCClientWrapper],
@@ -30,6 +31,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['FeaturedInsightsCards', { ...FeaturedInsightsCards }],
   ['ContentBlock', { ...ContentBlock }],
   ['CarouselClient', { ...CarouselClient }],
+  ['SecretGate', { ...SecretGate }],
 ]);
 
 export default componentMap;
