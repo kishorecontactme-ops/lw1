@@ -1,0 +1,231 @@
+.titleImageCta {
+  padding: 3rem 0;
+}
+
+.componentContent {
+  width: 100%;
+}
+
+.rowContainer {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.contentColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.titleField {
+  margin-bottom: 1.5rem;
+}
+
+.titleField h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem 0;
+  color: #1a1a1a;
+}
+
+.descriptionField {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #666666;
+  margin-bottom: 2rem;
+}
+
+.descriptionField p {
+  margin: 0.5rem 0;
+}
+
+.descriptionField strong {
+  font-weight: 600;
+  color: #333333;
+}
+
+.descriptionField em {
+  font-style: italic;
+}
+
+.ctaLinkField {
+  display: inline-block;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  border: 2px solid #0066cc;
+  background-color: #0066cc;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  gap: 0.5rem;
+}
+
+.ctaButton:hover {
+  background-color: #0052a3;
+  border-color: #0052a3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.ctaButton:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+.imageColumn {
+  flex: 1;
+  padding: 0 1rem;
+}
+
+.imageField {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.imageField img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.imageField img:hover {
+  transform: scale(1.02);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .contentColumn,
+  .imageColumn {
+    padding: 0 0.75rem;
+  }
+
+  .titleField h2 {
+    font-size: 2rem;
+  }
+
+  .descriptionField {
+    font-size: 1rem;
+  }
+
+  .ctaButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .rowContainer {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contentColumn {
+    padding: 1rem 0;
+    order: 2;
+  }
+
+  .imageColumn {
+    padding: 1rem 0;
+    order: 1;
+  }
+
+  .titleField h2 {
+    font-size: 1.875rem;
+  }
+
+  .descriptionField {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ctaButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .imageField img {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .titleImageCta {
+    padding: 1.5rem 0;
+  }
+
+  .titleField h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .descriptionField {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .ctaButton {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .contentColumn {
+    padding: 0;
+  }
+
+  .imageColumn {
+    padding: 0;
+  }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  .titleImageCta {
+    background-color: #1a1a1a;
+  }
+
+  .titleField h2 {
+    color: #f5f5f5;
+  }
+
+  .descriptionField {
+    color: #cccccc;
+  }
+
+  .descriptionField strong {
+    color: #f5f5f5;
+  }
+
+  .ctaButton {
+    background-color: #0080ff;
+    border-color: #0080ff;
+  }
+
+  .ctaButton:hover {
+    background-color: #0066cc;
+    border-color: #0066cc;
+    box-shadow: 0 4px 12px rgba(0, 128, 255, 0.3);
+  }
+}

@@ -1,0 +1,370 @@
+
+/* ── Wrapper ──────────────────────────────────────────────────────────────── */
+
+.component.sxa-stories-vertical-slider {
+  background: #fff;
+  width: 100%;
+  padding-inline: 0;
+}
+
+/* ── Main section: full-bleed, fixed height, overflow hidden ──────────────── */
+
+.stories-vertical-slider {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+  background: #000;
+  font-family: "Avenir Next", "Avenir", "Century Gothic", Arial, sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ① IMAGE LAYER  — absolute, full inset, cross-fades via opacity
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.stories-vertical-slider__images {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.stories-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  z-index: 0;
+}
+
+.stories-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay: subtle left, heavier right so right panel stays legible */
+.stories-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.12) 40%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+.stories-image--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ② LEFT LABEL COLUMN — "Our Stories" rotated 90°
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.stories-vertical-slider__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: 110px;
+  height: 100%;
+
+  z-index: 20;
+
+  background: rgba(110, 110, 110, 0.28);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: 18px;
+}
+
+.stories-vertical-slider__label h2.field-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  margin: 0;
+
+  color: #fff;
+
+  font-size: 54px;
+  line-height: 1;
+
+  font-weight: 300;
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ③ RIGHT PANEL — titles track + active card
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.stories-vertical-slider__right {
+  position: absolute;
+
+  right: 0;
+  top: 0;
+
+  /* ~54% width leaves the image dominant on left */
+  width: 54%;
+  height: 100%;
+
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ── Inactive title track ─────────────────────────────────────────────────── */
+
+.stories-titles-track {
+  margin-top: 64px;
+  padding-left: 78px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  /* Smooth reflow when slides change */
+  transition: all 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.stories-title {
+  min-height: 90px;
+
+  display: flex;
+  align-items: center;
+
+  /* White, semi-transparent, NOT a link */
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 26px;
+  font-weight: 300;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  line-height: 1.25;
+
+  /* Subtle fade in/out as order changes */
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Active card (bottom right) ──────────────────────────────────────────── */
+
+.stories-active-card {
+  /* Full width of the right panel minus a small left inset */
+  width: calc(100% - 78px);
+  margin-left: auto;
+
+  min-height: 200px;
+
+  background: rgba(245, 245, 245, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+  opacity: 0.8;
+  padding: 40px 44px;
+}
+
+.stories-active-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stories-active-card__content a{
+    font-size: 22px;
+}
+
+/* Red clickable title — matches screenshot exactly */
+.stories-active-card__content h3 {
+  margin: 0 0 16px;
+
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 500;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.stories-active-card__link {
+  color: #a10000;
+  text-decoration: none;
+
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.stories-active-card__link:hover,
+.stories-active-card__link:focus-visible {
+  color: #c20000;
+  text-decoration: underline;
+  outline: none;
+}
+
+.stories-active-card__content p {
+  margin: 0;
+
+  color: #2a2a2a;
+
+  font-size: 15px;
+  line-height: 1.75;
+
+  max-width: 100%;
+}
+
+/* ── Arrow controls (▼ ▲) ─────────────────────────────────────────────────── */
+
+.stories-controls {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 4px;
+
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.stories-controls button {
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  color: #222;
+
+  transition: opacity 0.2s ease;
+}
+
+.stories-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stories-controls button:not(:disabled):hover {
+  opacity: 0.6;
+}
+
+.stories-controls svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TABLET  (1100px and below)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+  .stories-vertical-slider {
+    height: 640px;
+  }
+
+  .stories-vertical-slider__right {
+    width: 62%;
+  }
+
+  .stories-title {
+    font-size: 21px;
+    min-height: 80px;
+  }
+
+  .stories-titles-track {
+    padding-left: 52px;
+  }
+
+  .stories-active-card {
+    width: calc(100% - 52px);
+    padding: 32px 36px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MOBILE  (799px and below)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 799px) {
+  /* Stack vertically on mobile */
+  .stories-vertical-slider {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  /* Hide the sidebar label on mobile */
+  .stories-vertical-slider__label {
+    display: none;
+  }
+
+  /* Image block becomes a fixed-height relative block */
+  .stories-vertical-slider__images {
+    position: relative;
+    height: 400px;
+    width: 100%;
+  }
+
+  /* Right panel flows below the image */
+  .stories-vertical-slider__right {
+    position: relative;
+    width: 100%;
+    background: #fff;
+  }
+
+  .stories-titles-track {
+    margin-top: 0;
+    padding: 28px 20px 0;
+    gap: 0;
+    transform: none !important;
+  }
+
+  .stories-title {
+    color: #111;
+    min-height: auto;
+    font-size: 17px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .stories-active-card {
+    width: 100%;
+    margin-left: 0;
+    background: #f3f3f3;
+    padding: 26px 20px;
+    min-height: auto;
+  }
+
+  .stories-active-card__content h3 {
+    font-size: 17px;
+  }
+
+  .stories-active-card__content p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+}

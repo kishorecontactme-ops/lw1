@@ -1,0 +1,463 @@
+/* =========================================================
+   LATHAM & WATKINS FOOTER — CORRECTED CSS
+   ========================================================= */
+
+#footer.global-footer,
+#footer.global-footer * {
+    box-sizing: border-box;
+}
+
+#footer.global-footer {
+    background: #d9d9d9;
+    color: #3f3f3f;
+    font-family: "Montserrat", sans-serif;
+    padding: 4.4rem 0 2.4rem;
+    width: 100% !important;
+    max-width: 100%;
+}
+
+#footer.global-footer .wrapper {
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ---------------------------------------------------------
+   RESET: remove SXA/global pseudo markers
+   --------------------------------------------------------- */
+#footer.global-footer ul,
+#footer.global-footer ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#footer.global-footer li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#footer.global-footer a,
+#footer.global-footer a:hover,
+#footer.global-footer a:focus,
+#footer.global-footer a:active {
+    text-decoration: none;
+}
+
+#footer.global-footer a::before,
+#footer.global-footer a::after,
+#footer.global-footer li::before,
+#footer.global-footer li::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* remove any default field wrapper boxes */
+#footer.global-footer .field-link,
+#footer.global-footer .field-link a {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* =========================================================
+   TOP ROW: subscribe + nav links
+   ========================================================= */
+
+#footer.global-footer .global-footer__additional-links {
+    margin-bottom: 2.8rem;
+}
+
+#footer.global-footer .global-footer__additional-links .component-content {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+/* Subscribe button */
+#footer.global-footer .global-footer__additional-links .link-button {
+    flex: 0 0 auto;
+}
+
+#footer.global-footer .global-footer__additional-links .cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 1.85rem;
+    border: 1px solid #a7a7a7;
+    color: #b20000;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#footer.global-footer .global-footer__additional-links .cta-link:hover {
+    background: #f7f7f7;
+    color: #ac0000;
+}
+
+/* Nav list container — must not go full width */
+#footer.global-footer .global-footer__additional-links .link-list.col-12 {
+    width: auto !important;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#footer.global-footer .global-footer__additional-links .link-list .component-content {
+    display: block;
+}
+
+/* Horizontal nav row */
+#footer.global-footer .global-footer__additional-links .link-list ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2.7rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .global-footer__additional-links .link-list li {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .global-footer__additional-links .link-list .field-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Nav links */
+#footer.global-footer .global-footer__additional-links .link-list a {
+    display: inline-block;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid transparent;   /* FIX: reserve space so hover doesn't shift */
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* FIX: gray underline on hover */
+#footer.global-footer .global-footer__additional-links .link-list a:hover {
+    color: #b20000;
+    border-bottom: 1px solid #b5b5b5;
+}
+
+#footer.global-footer .global-footer__additional-links .link-list a:focus-visible {
+    outline: none;
+    color: #b20000;
+    border-bottom: 1px solid #b5b5b5;
+}
+
+/* =========================================================
+   SOCIAL ICONS
+   ========================================================= */
+
+#footer.global-footer .global-footer__social {
+    margin-bottom: 2.7rem;
+}
+
+#footer.global-footer .social-follow {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .social-follow li {
+    display: flex;
+    align-items: center;
+}
+
+#footer.global-footer .social-follow a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b4b4b;
+    transition: color 0.2s ease;
+}
+
+#footer.global-footer .social-follow a:hover {
+    color: #b20000;
+}
+
+#footer.global-footer .social-follow svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================================
+   OFFICE LOCATIONS
+   ========================================================= */
+
+#footer.global-footer .global-footer__office-locations {
+    margin-bottom: 2.8rem;
+}
+
+#footer.global-footer .global-footer__office-locations .component-content {
+    display: block;
+}
+
+/* Heading */
+#footer.global-footer .global-footer__office-locations h3 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: none;
+    color: #3f3f3f;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+/* FIX: inline list with commas */
+#footer.global-footer .global-footer__office-locations ul {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    word-wrap: normal;
+}
+
+#footer.global-footer .global-footer__office-locations li {
+    display: inline;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .global-footer__office-locations .field-link {
+    display: inline;
+}
+
+/* FIX: bold office links */
+#footer.global-footer .global-footer__office-locations .field-link a {
+    display: inline;
+    color: #3f3f3f;
+    font-size: 16px;
+    font-weight: 500;            /* FIX: bold like reference */
+    line-height: 2.05;
+    transition: color 0.2s ease;
+}
+
+#footer.global-footer .global-footer__office-locations .field-link a:hover {
+    color: #b30000;
+}
+
+/* FIX: commas between office names — ONLY via ::after, never ::before */
+#footer.global-footer .global-footer__office-locations li:not(:last-child) .field-link::after {
+    content: ",";
+    display: inline;
+    color: #3f3f3f;
+    font-size: 16px;
+    font-weight: 500;
+    margin-right: 0.3em;
+}
+
+/* FIX: "and" before last office */
+#footer.global-footer .global-footer__office-locations li:last-child .field-link::before {
+    content: "and ";
+    display: inline;
+    color: #3f3f3f;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   UTILITY / LEGAL ROW  — biggest set of fixes
+   ========================================================= */
+
+#footer.global-footer .global-footer__utility {
+    border-top: 1px solid #cfcfcf;
+    padding-top: 2rem;
+}
+
+/* FIX: single horizontal row — image | copyright | legal links */
+#footer.global-footer .global-footer__utility > .component-content {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;       /* logo left, then copyright, then links pushed right */
+    flex-wrap: wrap;
+    flex-direction: row !important;    /* FIX: force row, not column */
+    gap: 1.5rem;
+}
+
+/* FIX: kill SXA col-12 full-width on image / rich-text / link-list inside utility */
+#footer.global-footer .global-footer__utility .image,
+#footer.global-footer .global-footer__utility .rich-text,
+#footer.global-footer .global-footer__utility .link-list {
+    width: auto !important;
+    max-width: none !important;
+    flex: 0 0 auto;
+}
+
+/* Push legal links to the right */
+#footer.global-footer .global-footer__utility .link-list {
+    margin-left: 0px;
+}
+
+/* Logo */
+#footer.global-footer .global-footer__utility .image {
+    margin: 0;
+}
+
+#footer.global-footer .global-footer__utility .image img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+}
+
+/* Copyright */
+#footer.global-footer .global-footer__utility .rich-text {
+    margin: 0;
+    color: #3f3f3f;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* Legal links list */
+#footer.global-footer .global-footer__utility .link-list ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .global-footer__utility .link-list li {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer.global-footer .global-footer__utility .field-link {
+    display: inline-block;
+}
+
+/* Legal links default */
+#footer.global-footer .global-footer__utility .link-list a {
+    display: inline-block;
+    color: #3f3f3f;
+    font-size: 14px;
+    line-height: 1.2;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid transparent;   /* reserve space */
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover turns red with red underline */
+#footer.global-footer .global-footer__utility .link-list a:hover {
+    color: #b30000;
+    border-bottom: 1px solid #b30000;
+}
+
+#footer.global-footer .global-footer__utility .link-list a:focus-visible {
+    outline: none;
+    color: #b30000;
+    border-bottom: 1px solid #b30000;
+}
+
+/* Scam Warning always red */
+#footer.global-footer .global-footer__utility .link-list .link-red,
+#footer.global-footer .global-footer__utility .link-list .link-red:hover {
+    color: #b30000 !important;
+}
+
+#footer.global-footer .global-footer__utility .link-list .link-red:hover {
+    border-bottom: 1px solid #b30000;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    #footer.global-footer .global-footer__additional-links .component-content {
+        gap: 2rem;
+    }
+
+    #footer.global-footer .global-footer__additional-links .link-list ul {
+        gap: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #footer.global-footer {
+        padding: 3.5rem 0 2rem;
+    }
+
+    #footer.global-footer .wrapper {
+        padding: 0 1.2rem;
+    }
+
+    #footer.global-footer .global-footer__additional-links .component-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #footer.global-footer .global-footer__utility > .component-content {
+        flex-direction: column !important;
+        align-items: flex-start;
+    }
+
+    #footer.global-footer .global-footer__utility .link-list {
+        margin-left: 0;                /* cancel auto-push on mobile */
+    }
+
+    #footer.global-footer .global-footer__utility .rich-text {
+        text-align: left;
+        white-space: normal;
+    }
+
+    #footer.global-footer .global-footer__additional-links .link-list ul,
+    #footer.global-footer .global-footer__utility .link-list ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+    }
+
+    #footer.global-footer .global-footer__office-locations h3 {
+        font-size: 16px;
+    }
+
+    #footer.global-footer .global-footer__office-locations .field-link a {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #footer.global-footer .global-footer__additional-links .cta-link {
+        width: 100%;
+    }
+
+    #footer.global-footer .social-follow {
+        gap: 1.3rem;
+    }
+
+    #footer.global-footer .global-footer__utility .link-list ul {
+        gap: 0.7rem;
+    }
+}

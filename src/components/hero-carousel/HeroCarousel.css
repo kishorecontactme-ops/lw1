@@ -1,0 +1,276 @@
+/* ── WRAPPER ───────────────────────────────────────────── */
+
+.component.sxa-featured-content-hero {
+  position: relative;
+  width: 100%;
+  padding-inline: 0px;
+}
+
+/* ── MAIN HERO ─────────────────────────────────────────── */
+
+.hero-carousel {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ── SLIDES ────────────────────────────────────────────── */
+
+.hero-slide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 72px;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 1.2s ease;
+}
+
+.hero-slide.swiper-slide-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* ── IMAGE ─────────────────────────────────────────────── */
+
+
+.hero-slide__image.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-slide__image.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.08) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  z-index: 1;
+}
+
+/* JSS wraps img in a span — flatten it */
+.hero-slide__image span {
+  display: contents;
+}
+
+/* target img whether direct or inside JSS span */
+.hero-slide__image img,
+.hero-slide__image span img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── CONTENT ───────────────────────────────────────────── */
+
+.hero-slide__content {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: #fff;
+  max-width: 720px;
+  padding-left: 7vw;
+  padding-right: 3rem;
+}
+
+.hero-slide__content .label {
+  font-family: "Avenir Next", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.hero-slide__content .title {
+  font-family: "Nunito Sans", serif;
+  color: #fff;
+  font-size: 48px;
+  line-height: 1.04;
+  font-weight: 400;
+  margin: 0 0 28px;
+}
+
+.hero-slide__content .summary {
+  font-family: "Avenir Next", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 640px;
+  margin-bottom: 34px;
+}
+
+.hero-slide__content .summary p {
+  margin: 0;
+}
+
+/*
+  JSS <Link /> renders a plain <a> tag directly — no wrapper.
+  So .link targets it fine as before.
+*/
+
+.hero-slide__content .link {
+  color: #fff;
+  text-decoration: none;
+  font-family: "Avenir Next", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-slide__content .link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: #fff;
+}
+
+/* ── HIDDEN (accessibility) ────────────────────────────── */
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── CONTROLS ──────────────────────────────────────────── */
+
+.swiper-controls {
+  position: absolute;
+  left: 42px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ── PLAY / PAUSE BUTTON ───────────────────────────────── */
+
+.swiper-pause {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swiper-pause svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  color: #000;
+}
+
+/* ── PAGINATION ────────────────────────────────────────── */
+
+.swiper-pagination {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.swiper-pagination__item {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper-pagination__bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9c9c9;
+  border: 1px solid #bcbcbc;
+  transition: all 0.35s ease;
+}
+
+.swiper-pagination__item--active .swiper-pagination__bullet {
+  background: #000;
+  border-color: #000;
+}
+
+/* ── TABLET ────────────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+  .hero-slide__content .title {
+    font-size: 58px;
+  }
+}
+
+/* ── MOBILE ────────────────────────────────────────────── */
+
+@media (max-width: 799px) {
+  .hero-carousel {
+    height: 620px;
+  }
+
+  .hero-slide {
+    bottom: 64px;
+  }
+
+  .hero-slide__content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-slide__content .label {
+    font-size: 13px;
+  }
+
+  .hero-slide__content .title {
+    font-size: 42px;
+    line-height: 1.08;
+  }
+
+  .hero-slide__content .summary {
+    font-size: 16px;
+  }
+
+  .swiper-controls {
+    left: 24px;
+    bottom: 14px;
+  }
+}
