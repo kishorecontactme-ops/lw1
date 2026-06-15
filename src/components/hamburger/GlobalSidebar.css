@@ -1,0 +1,156 @@
+.language-resources__inner {
+    padding: 1.5rem 3rem
+}
+
+.language-resources .links {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    list-style: none;
+    margin: 0;
+    padding-left: 0
+}
+
+.fonts-loaded .language-resources .links {
+    font-family: Avenir Next,arial,system-ui,-apple-system,segoe ui,roboto,ubuntu,cantarell,noto sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji
+}
+
+.language-resources .global {
+    border-bottom: 1px solid;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem
+}
+
+.language-resources li {
+    margin-bottom: unset;
+    padding: 1rem 0;
+    width: -webkit-max-content;
+    width: max-content
+}
+
+.language-resources a {
+    color: inherit;
+    display: flex;
+    transition: all .3s ease-in-out;
+    border-bottom: 1px solid transparent;
+    text-decoration: none;
+}
+
+.language-resources a span{
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.language-resources a:focus,.language-resources a:hover {
+    color: #ac0000;
+    border-bottom-color: #ac0000!important;
+}
+
+.language-resources a:focus,.language-resources a:hover {
+    border-bottom-color: #ac0000;
+    text-decoration: none
+}
+
+.language-resources a.active {
+    pointer-events: none;
+    color: #ac0000
+}
+
+.language-resources .label {
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-right: 1.5rem;
+    min-width: 10rem;
+    text-transform: uppercase
+}
+
+.language-resources .lang {
+    font-weight: 500;
+    letter-spacing: .1em
+}
+
+@media (min-width: 600px) {
+    .wrapper--language-selector {
+        display:grid;
+        grid-template-areas: "header header header" "sideShare content chapterNav";
+        grid-template-columns: 6rem calc(100% - 6rem) 0;
+        grid-template-rows: auto auto
+    }
+}
+
+@media (min-width: 800px) {
+    .wrapper--language-selector {
+        grid-template-columns:10rem calc(100% - 20rem) 10rem
+    }
+}
+
+.language-selector {
+    grid-area: content
+}
+
+
+/* Lock page scrolling */
+body.nav-open {
+    overflow: hidden;
+}
+
+
+/* Enable clicks only when menu is open */
+body.nav-open .offcanvas__container {
+    pointer-events: auto;
+}
+
+/* Backdrop */
+
+
+/* Show backdrop */
+body.nav-open .offcanvas__container::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Base sidebar */
+.offcanvas {
+    position: fixed;
+    top: 90px;              /* header height */
+    bottom: 0;
+    width: 400px;
+    background: #fff;
+    z-index: 102;
+    visibility: hidden;
+    transition: transform 0.3s ease,
+                visibility 0.3s ease;
+}
+
+/* Globe panel starts outside screen */
+.offcanvas__right {
+    right: 0;
+    transform: translateX(100%);
+}
+
+/* Hamburger panel starts outside screen */
+.offcanvas__left {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+/* Open state */
+.offcanvas.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* Allow scrolling INSIDE sidebar */
+.language-resources__inner,
+.navigation-menu__inner {
+    height: calc(100vh - 90px);
+    overflow-y: auto;
+}
+
+/* Prevent hidden panels blocking clicks */
+.offcanvas:not(.active) {
+    pointer-events: none;
+}
+
+.offcanvas.active {
+    pointer-events: auto;
+}

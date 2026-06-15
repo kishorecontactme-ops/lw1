@@ -1,5 +1,4 @@
-"use client";
-export const componentType = 'client';
+'use client';
 import {
   Field,
   ImageField,

@@ -1,0 +1,661 @@
+/* ═══════════════════════════════════════════════════════════════
+   OFFCANVAS SYSTEM — Full CSS
+   Matches: Latham & Watkins real site hamburger navigation
+   Based on your rendered HTML structure
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. BODY LOCK ────────────────────────────────────────────── */
+
+.navigation-menu__inner .link-list > .component-content li a::before {
+    content: none;
+}
+.navigation-menu__inner .link-list > .component-content li a{
+  padding-left: 0;
+  font-size: 18px;
+}
+body.nav-open {
+  overflow: hidden;
+}
+
+/* ── 2. OFFCANVAS CONTAINER ──────────────────────────────────── */
+
+.offcanvas__container {
+  height: 100vh;
+  left: 50%;
+  margin-left: auto;
+  margin-right: auto;
+
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate3d(-50%, 0, 0);
+  width: 100%;
+  z-index: -1;
+}
+
+.offcanvas__container .offcanvas__inner {
+  height: 100%;
+  left: 50%;
+  margin: auto;
+  pointer-events: none;
+  position: absolute;
+  transform: translate3d(-50%, 0, 0);
+  width: 100%;
+}
+
+body.nav-open .offcanvas__container .offcanvas__inner {
+  pointer-events: all;
+}
+
+/* ── 3. OFFCANVAS BASE PANEL ─────────────────────────────────── */
+
+.offcanvas {
+  background-color: #fff;
+  bottom: 0;
+  box-shadow: 0 2rem 3rem -0.5rem rgba(63, 63, 63, 0.05);
+  position: absolute;
+  top: 90px;
+  visibility: hidden;
+  z-index: 7;
+  transition: transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+@media (min-width: 1200px) {
+  .offcanvas {
+    top: 8rem;
+  }
+}
+
+.offcanvas > * {
+  opacity: 0;
+  transition: none;
+}
+
+/* ── 4. LEFT PANEL ───────────────────────────────────────────── */
+
+.offcanvas__left {
+  left: 0;
+  transform: translate3d(-150%, 0, 0);
+  min-width: 35rem;
+}
+
+@media (min-width: 1750px) {
+  .offcanvas__left {
+    max-width: calc(35rem + 10vw);
+  }
+}
+
+.offcanvas__left::before {
+  background-color: #fff;
+  content: "";
+  height: 100%;
+  left: 1px;
+  position: absolute;
+  transform: translateX(-100%);
+  width: 100%;
+}
+
+/* ── 5. RIGHT PANEL ──────────────────────────────────────────── */
+
+.offcanvas__right {
+  right: 0;
+  transform: translate3d(150%, 0, 0);
+}
+
+.offcanvas__right::before {
+  background-color: #fff;
+  content: "";
+  height: 100%;
+  position: absolute;
+  right: 0;
+  transform: translateX(100%);
+  width: 100%;
+}
+
+/* ── 6. OPEN STATE ───────────────────────────────────────────── */
+/*
+  Your HamburgerToggle.js must:
+  1. Toggle body.nav-open
+  2. Set aria-hidden="false" on #navigation-menu
+  3. Set aria-expanded="true" on the toggle button
+*/
+
+.offcanvas[aria-hidden="false"] {
+  outline: none;
+  transform: translateZ(0);
+  visibility: visible;
+}
+
+.offcanvas[aria-hidden="false"] > * {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out 0.3s;
+}
+
+/* ── 7. BACKDROP ─────────────────────────────────────────────── */
+
+.offcanvas__container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 6;
+}
+
+body.nav-open .offcanvas__container::after {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HAMBURGER BUTTON
+   Key: button must have aria-controls="navigation-menu"
+   ═══════════════════════════════════════════════════════════════ */
+
+button[aria-controls="navigation-menu"] {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+button[aria-controls="navigation-menu"] .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  left: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  transform: scale(0.5);
+  transition: all 0.1s ease-in-out;
+  visibility: hidden;
+  width: 100%;
+}
+
+/* show hamburger when closed */
+button[aria-controls="navigation-menu"][aria-expanded="false"] .default {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+}
+
+/* show X when open */
+button[aria-controls="navigation-menu"][aria-expanded="true"] .close {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+}
+
+/* fix X icon svg size — was 1x1 in your code */
+button[aria-controls="navigation-menu"] .icon.close svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION MENU INNER
+   ═══════════════════════════════════════════════════════════════ */
+
+.navigation-menu nav li::before {
+  display: none !important;
+  content: none !important;
+}
+
+.navigation-menu__inner {
+  background-color: #fff;
+  height: calc(100vh - 7rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem 1.5rem 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (min-width: 1200px) {
+  .navigation-menu__inner {
+    height: calc(100vh - 8rem);
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+/* ── PRIMARY NAV ─────────────────────────────────────────────── */
+
+.navigation-menu__primary {
+  border-bottom: 1px solid #000;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+}
+
+/* hide SXA's own mobile hamburger input */
+.navigation-menu__primary .menu-mobile-navigate,
+.navigation-menu__primary .menu-humburger {
+  display: none !important;
+}
+
+.navigation-menu__primary label.menu-mobile-navigate-wrapper {
+  display: block;
+}
+
+.navigation-menu__primary nav ul,
+.navigation-menu__primary .clearfix {
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.navigation-menu__primary nav ul li,
+.navigation-menu__primary .clearfix > li {
+  display: block;
+  margin: 0;
+  border: none;
+}
+
+.navigation-menu__primary nav ul li::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* SXA navigation-title wrapper */
+.navigation-menu__primary .navigation-title {
+  display: block;
+}
+
+/* primary nav links */
+.navigation-menu__primary .navigation-title a,
+.navigation-menu__primary nav > ul > li > a {
+  display: block;
+  color: #000;
+  font-family: "Avenir Next", Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1em 0;
+  line-height: 1.25;
+  transition: color 0.15s ease;
+}
+
+.navigation-menu__primary .navigation-title a:hover,
+.navigation-menu__primary nav > ul > li > a:hover {
+  color: #ac0000;
+}
+
+.navigation-menu__primary .navigation-title a.active,
+.navigation-menu__primary nav > ul > li > a.active {
+  color: #ac0000;
+}
+
+/* sub-items depth 2 */
+.navigation-menu__primary nav ul ul {
+  padding-left: 1rem;
+  list-style: none;
+  margin: 0;
+}
+
+.navigation-menu__primary nav ul ul li a {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  padding: 0.75em 0;
+}
+
+/* ── SECONDARY NAV ───────────────────────────────────────────── */
+
+.navigation-menu__secondary {
+  margin-bottom: 2rem;
+}
+
+.navigation-menu__secondary aside.link-list,
+.navigation-menu__secondary .component.link-list {
+  display: block;
+}
+
+.navigation-menu__secondary .component-content {
+  display: block;
+}
+
+.navigation-menu__secondary ul {
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  max-width: 40rem;
+}
+
+.navigation-menu__secondary ul li {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+}
+
+.navigation-menu__secondary ul li::before {
+  content: none !important;
+  display: none !important;
+}
+
+.navigation-menu__secondary .field-link {
+  display: block;
+}
+
+.navigation-menu__secondary ul li a,
+.navigation-menu__secondary .field-link a {
+  display: block;
+  color: #000;
+  font-family: "Avenir Next", Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1em 0;
+  line-height: 1.14;
+  transition: color 0.15s ease;
+}
+
+.navigation-menu__secondary ul li a:hover,
+.navigation-menu__secondary .field-link a:hover {
+  color: #ac0000;
+}
+
+/* ── SOCIAL ICONS ────────────────────────────────────────────── */
+
+.navigation-menu .social-follow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 1rem 0 0 -1rem;
+  padding: 0;
+}
+
+.navigation-menu .social-follow li {
+  display: flex;
+}
+
+.navigation-menu .social-follow li::before {
+  content: none !important;
+  display: none !important;
+}
+
+.navigation-menu .social-follow a,
+.navigation-menu .social-follow__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #959595;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.navigation-menu .social-follow a:hover,
+.navigation-menu .social-follow__item:hover {
+  color: #000;
+}
+
+.navigation-menu .social-follow a svg,
+.navigation-menu .social-follow__item svg {
+  width: 4rem;
+  height: 4rem;
+  display: block;
+}
+
+/* ── VISUALLY HIDDEN ─────────────────────────────────────────── */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 599px) {
+  .offcanvas__left {
+    min-width: 100vw;
+  }
+
+  .navigation-menu__inner {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .navigation-menu__primary .navigation-title a,
+  .navigation-menu__primary nav ul li a {
+    font-size: 1.4rem;
+  }
+
+  .navigation-menu__secondary ul {
+    column-count: 2;
+    max-width: 100%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACTIVE STATE — triggered by .active class (set by HeaderMenu.tsx)
+   This is what actually slides the panel in.
+   ═══════════════════════════════════════════════════════════════ */
+
+.offcanvas.active {
+  outline: none;
+  transform: translateZ(0);
+  visibility: visible;
+}
+
+.offcanvas.active > * {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out 0.3s;
+}
+
+/* show backdrop when panel active */
+body.nav-open .offcanvas__container::after {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ── make links/buttons clickable only when panel is active ──
+   prevents invisible panel from blocking clicks underneath */
+.offcanvas:not(.active) {
+  pointer-events: none;
+}
+
+.offcanvas.active {
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REAL SITE MATCH — primary nav spacing & divider
+   Image 2 shows: each primary item on its own line,
+   NO underline per item, only ONE line after last item.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* remove any per-item border/underline that might come from
+   global nav styles bleeding into the offcanvas */
+.navigation-menu__primary .navigation-title,
+.navigation-menu__primary nav > ul > li {
+  border-bottom: none !important;
+}
+
+/* tighten vertical rhythm to match real site */
+.navigation-menu__primary .navigation-title a,
+.navigation-menu__primary nav > ul > li > a {
+  padding: 0.85em 0;
+}
+
+/* the ONE divider line after the primary list */
+.navigation-menu__primary {
+  border-bottom: 1px solid #000;
+  padding-bottom: 1.2em;
+  margin-bottom: 1.2em;
+}
+
+/* ── SECONDARY NAV — fix □ boxes still showing ──
+   The □ symbols in Image 1 come from list-style or a
+   pseudo-element on the <li> or <div class="field-link">.
+   Force-remove all possible sources. */
+
+.navigation-menu__secondary li,
+.navigation-menu__secondary .field-link,
+.navigation-menu__secondary .field-link > a {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.navigation-menu__secondary li::marker {
+  content: none !important;
+}
+
+/* in case the □ is an actual icon font character via ::before
+   on a tags from global LinkList styles */
+.navigation-menu__secondary .field-link a::before,
+.navigation-menu__secondary li > a::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* ── SOCIAL ICONS — match real site sizing (Image 2 is smaller) ── */
+
+.navigation-menu .social-follow a svg,
+.navigation-menu .social-follow__item svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.navigation-menu .social-follow {
+  gap: 1.4rem;
+  margin: 15px 0 0 0; /* remove negative margin causing misalignment */
+}
+.navigation-menu .navigation-menu__inner>.Social-media{
+  margin-left: 20px;
+}
+
+/* ==========================================================
+   FIX: Keep header clickable while hamburger is open
+   ========================================================== */
+
+/* Header should always stay above backdrop */
+.global-header {
+  position: relative;
+  z-index: 110;
+}
+
+/* Backdrop should start BELOW header */
+.offcanvas__container::after {
+  top: 7rem !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  inset: unset !important;
+}
+
+@media (min-width: 1200px) {
+  .offcanvas__container::after {
+    top: 8rem !important;
+  }
+}
+
+/* Hamburger panel should be above backdrop */
+.offcanvas {
+  z-index: 7;
+}
+
+/* Backdrop below panel */
+.offcanvas__container::after {
+  z-index: 6;
+}
+
+/* Show panel when active */
+.offcanvas.active {
+  outline: none;
+  transform: translateZ(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.offcanvas.active > * {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out 0.3s;
+}
+
+/* Prevent hidden panel from blocking clicks */
+.offcanvas:not(.active) {
+  pointer-events: none;
+}
+
+/* Show backdrop only when menu is open */
+body.nav-open .offcanvas__container::after {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Hide backdrop when menu is closed */
+.offcanvas__container::after {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+span.icon.default{
+  margin-block-start: 0;
+}
+/* PRIMARY NAVIGATION */
+.navigation-menu .navigation-title a {
+  border:0!important;
+    display: block;
+    color: #000;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-bottom:20px;
+    font-size: 2rem;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    padding: 2rem 0;
+    border-bottom: 1px solid #000;
+    transition: color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.navigation-menu .navigation-title a:hover {
+    color: #ac0000;
+    border-bottom-color: #ac0000;
+}
+
+.offcanvas__container .clearfix{
+  border-bottom: 1px solid gray;
+  padding-block: 0;
+}
+
+.navigation-menu .link-list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 5rem;
+    margin-top:15px
+}
+
