@@ -9,7 +9,7 @@
 - [Add Editing host to XM Cloud](#add-editing-host-to-xm-cloud)
 - [Documentation](#documentation)
 
-## Overview
+## Overview update
 
 Skate Park is a simple website with sample Component implementation showcasing data source handling and other essentials. This demo site is built to showcase XM Cloud capabilities using the Content SDK.
 

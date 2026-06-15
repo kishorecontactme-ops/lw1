@@ -76,7 +76,7 @@ export default function CarouselClient({slides}: Props) {
 
   return(
     <div className="component sxa-large-content-carousel">
-      <div className="component-content">
+      <div className="component-content ">
         <section className="large-content-carousel">
 
           <div className="large-content-carousel__viewport" ref={viewportRef}>
