@@ -1,3 +1,4 @@
+'use client';
 import { Placeholder, ComponentRendering } from "@sitecore-content-sdk/nextjs";
 import { FaLinkedinIn, FaFacebook, FaYoutube, FaInstagram } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';

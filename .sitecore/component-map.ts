@@ -22,7 +22,11 @@ import * as Link from 'src/components/link/Link';
 import * as Image from 'src/components/image/Image';
 import * as HeroCarouselClient from 'src/components/hero-carousel/HeroCarouselClient';
 import * as HeroCarousel from 'src/components/hero-carousel/HeroCarousel';
+import * as HeaderMenu from 'src/components/header/HeaderMenu';
 import * as Header from 'src/components/header/Header';
+import * as GlobeIcon from 'src/components/header/GlobeIcon';
+import * as Hamburger from 'src/components/hamburger/Hamburger';
+import * as GlobalSidebar from 'src/components/hamburger/GlobalSidebar';
 import * as Footer from 'src/components/footer/Footer';
 import * as FeaturedInsightsCards from 'src/components/featured-insights-cards/FeaturedInsightsCards';
 import * as FeaturedInsights from 'src/components/featured-insights/FeaturedInsights';
@@ -45,7 +49,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['StoriesVerticalSliderClient', { ...StoriesVerticalSliderClient, componentType: 'client' }],
   ['StoriesVerticalSlider', { ...StoriesVerticalSlider }],
   ['RowSplitter', { ...RowSplitter }],
-  ['RichText', { ...RichText, componentType: 'client' }],
+  ['RichText', { ...RichText }],
   ['Promo', { ...Promo }],
   ['PartialDesignDynamicPlaceholder', { ...PartialDesignDynamicPlaceholder }],
   ['PageContent', { ...PageContent }],
@@ -55,7 +59,11 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Image', { ...Image, componentType: 'client' }],
   ['HeroCarouselClient', { ...HeroCarouselClient, componentType: 'client' }],
   ['HeroCarousel', { ...HeroCarousel }],
+  ['HeaderMenu', { ...HeaderMenu, componentType: 'client' }],
   ['Header', { ...Header }],
+  ['GlobeIcon', { ...GlobeIcon, componentType: 'client' }],
+  ['Hamburger', { ...Hamburger }],
+  ['GlobalSidebar', { ...GlobalSidebar, componentType: 'client' }],
   ['Footer', { ...Footer }],
   ['FeaturedInsightsCards', { ...FeaturedInsightsCards, componentType: 'client' }],
   ['FeaturedInsights', { ...FeaturedInsights }],
